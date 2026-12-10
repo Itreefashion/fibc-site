@@ -27,10 +27,17 @@ const { category } = Astro.props;
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {category.products.map((p) => (
-        <div class="border border-slate-200 hover:border-amber-400 transition-colors p-6 bg-white">
-          <h2 class="font-display text-xl font-semibold uppercase">{p.title}</h2>
-          <p class="mt-2 text-sm text-slate-500">{p.shortDescription}</p>
-        </div>
+        <!-- 注意这里改成了 a 标签，加了 group 和 hover 效果 -->
+        <a href={`/products/${category.slug}/${p.slug}/`} class="group border border-slate-200 hover:border-amber-400 transition-colors bg-white flex flex-col">
+          <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+            <img src={p.image} alt={p.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+          </div>
+          <div class="p-6 flex-grow flex flex-col">
+            <h2 class="font-display text-xl font-semibold uppercase group-hover:text-amber-600 transition-colors">{p.title}</h2>
+            <p class="mt-2 text-sm text-slate-500 flex-grow">{p.shortDescription}</p>
+            <span class="inline-block mt-4 text-xs font-semibold uppercase text-amber-600">View Details →</span>
+          </div>
+        </a>
       ))}
     </div>
   </section>
