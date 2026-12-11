@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { industries } from '../data/industries';
 ---
 <BaseLayout 
   title="FIBC Bulk Bags Manufacturer | YourBrand" 
-  description="Leading manufacturer of FIBC bulk bags, baffle big bags, Type C and Type D conductive bags."
+  description="Leading manufacturer of FIBC bulk bags for agriculture, chemicals, construction, and more."
 >
   <!-- 核心展示区 (Hero) -->
   <section class="bg-slate-900 text-white">
@@ -26,37 +27,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
-  <!-- 产品展示区 -->
+  <!-- 行业展示区 (Industries We Serve) -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
     <div class="flex items-end justify-between mb-10">
       <div>
-        <p class="text-amber-500 font-medium uppercase tracking-widest text-sm mb-2">Product Range</p>
-        <h2 class="font-display text-3xl lg:text-4xl font-bold uppercase">FIBC Categories</h2>
+        <p class="text-amber-500 font-medium uppercase tracking-widest text-sm mb-2">Applications</p>
+        <h2 class="font-display text-3xl lg:text-4xl font-bold uppercase">Industries We Serve</h2>
       </div>
     </div>
     
+    <!-- 一行三个，刚好两行 -->
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <a href="/products/baffle-big-bags/" class="group border border-slate-200 hover:border-amber-400 transition-colors bg-white">
-        <div class="aspect-[4/3] overflow-hidden bg-slate-100 flex items-center justify-center text-slate-400 font-medium">Baffle Big Bags Image</div>
-        <div class="p-5">
-          <h3 class="font-display text-xl font-semibold uppercase group-hover:text-amber-600 transition-colors">Baffle Big Bags</h3>
-          <p class="mt-2 text-sm text-slate-500">FIBCs with internal baffles that keep a square shape during filling and transport.</p>
-        </div>
-      </a>
-      <a href="/products/type-c-conductive-big-bags/" class="group border border-slate-200 hover:border-amber-400 transition-colors bg-white">
-        <div class="aspect-[4/3] overflow-hidden bg-slate-100 flex items-center justify-center text-slate-400 font-medium">Type C Conductive Bag Image</div>
-        <div class="p-5">
-          <h3 class="font-display text-xl font-semibold uppercase group-hover:text-amber-600 transition-colors">Type C Conductive</h3>
-          <p class="mt-2 text-sm text-slate-500">Conductive FIBCs with interwoven threads that must be grounded during use.</p>
-        </div>
-      </a>
-      <a href="/products/sling-bags/" class="group border border-slate-200 hover:border-amber-400 transition-colors bg-white">
-        <div class="aspect-[4/3] overflow-hidden bg-slate-100 flex items-center justify-center text-slate-400 font-medium">Sling Bags Image</div>
-        <div class="p-5">
-          <h3 class="font-display text-xl font-semibold uppercase group-hover:text-amber-600 transition-colors">Sling Bags</h3>
-          <p class="mt-2 text-sm text-slate-500">Sling-style FIBCs with reinforced lifting straps for heavy and awkward loads.</p>
-        </div>
-      </a>
+      {industries.map((industry) => (
+        <a href={`/industries/${industry.slug}/`} class="group border border-slate-200 hover:border-amber-400 transition-colors bg-white flex flex-col">
+          <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+            <img src={industry.image} alt={industry.name} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+          </div>
+          <div class="p-6 flex-grow flex flex-col">
+            <h3 class="font-display text-xl font-semibold uppercase group-hover:text-amber-600 transition-colors">{industry.name}</h3>
+            <p class="mt-2 text-sm text-slate-500 flex-grow">{industry.description}</p>
+            <span class="inline-block mt-4 text-xs font-semibold uppercase text-amber-600">Explore Industry →</span>
+          </div>
+        </a>
+      ))}
     </div>
   </section>
 </BaseLayout>
