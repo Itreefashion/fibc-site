@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { categories } from '../data/products'; // 只引入产品数据
 
 const { title = 'FIBC Bulk Bags Manufacturer | YourBrand', description = 'Leading manufacturer of FIBC bulk bags.' } = Astro.props;
 ---
@@ -22,6 +23,7 @@ const { title = 'FIBC Bulk Bags Manufacturer | YourBrand', description = 'Leadin
     <header class="sticky top-0 z-50 bg-white border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 lg:h-20">
+          
           <!-- Logo -->
           <a href="/" class="flex items-center gap-2">
             <span class="w-8 h-8 bg-amber-400 flex items-center justify-center font-bold text-slate-900">F</span>
@@ -29,22 +31,68 @@ const { title = 'FIBC Bulk Bags Manufacturer | YourBrand', description = 'Leadin
               YourBrand<span class="text-amber-500">FIBC</span>
             </span>
           </a>
+
           <!-- 电脑端导航 -->
           <nav class="hidden lg:flex items-center gap-8 text-sm font-medium uppercase tracking-wide">
             <a href="/" class="hover:text-amber-500 transition-colors">Home</a>
             <a href="/about/" class="hover:text-amber-500 transition-colors">About</a>
-            <a href="/products/" class="hover:text-amber-500 transition-colors">Products</a>
+            
+            <!-- Products 下拉菜单 -->
+            <div class="relative group">
+              <a href="/products/" class="hover:text-amber-500 transition-colors flex items-center gap-1">
+                Products <span class="text-[10px]">▼</span>
+              </a>
+              <!-- 下拉框 -->
+              <div class="absolute left-0 top-full pt-4 hidden group-hover:block w-64">
+                <div class="bg-white border border-slate-200 shadow-xl py-2 max-h-[70vh] overflow-auto">
+                  {categories.map((c) => (
+                    <a href={`/products/${c.slug}/`} class="block px-4 py-2 text-xs normal-case tracking-normal text-slate-600 hover:bg-slate-50 hover:text-amber-600">
+                      {c.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             <a href="/facilities/" class="hover:text-amber-500 transition-colors">Facilities</a>
             <a href="/news/" class="hover:text-amber-500 transition-colors">News</a>
             <a href="/contact/" class="hover:text-amber-500 transition-colors">Contact</a>
           </nav>
+
           <!-- 手机端菜单按钮 -->
-          <button class="lg:hidden p-2 text-2xl">☰</button>
+          <button id="menu-btn" class="lg:hidden p-2 text-2xl" aria-label="Toggle menu">☰</button>
         </div>
+      </div>
+
+      <!-- 手机端展开菜单 -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white">
+        <nav class="px-4 py-4 flex flex-col gap-1 text-sm font-medium uppercase tracking-wide">
+          <a href="/" class="py-2 border-b border-slate-100">Home</a>
+          <a href="/about/" class="py-2 border-b border-slate-100">About</a>
+          
+          <!-- 手机端 Products 折叠菜单 -->
+          <details class="border-b border-slate-100 group">
+            <summary class="py-2 cursor-pointer flex justify-between items-center">
+              Products <span class="text-xs group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <div class="pl-4 pb-2 pt-1 flex flex-col gap-1">
+              <a href="/products/" class="py-1 text-xs normal-case tracking-normal text-amber-600">All Products</a>
+              {categories.map((c) => (
+                <a href={`/products/${c.slug}/`} class="py-1 text-xs normal-case tracking-normal text-slate-600">
+                  {c.name}
+                </a>
+              ))}
+            </div>
+          </details>
+
+          <a href="/facilities/" class="py-2 border-b border-slate-100">Facilities</a>
+          <a href="/news/" class="py-2 border-b border-slate-100">News</a>
+          <a href="/contact/" class="py-2">Contact</a>
+        </nav>
       </div>
     </header>
 
-    <!-- 页面内容插槽 (这里的 slot 会自动替换成每个页面自己的内容) -->
+    <!-- 页面内容插槽 -->
     <main class="flex-grow">
       <slot />
     </main>
@@ -54,5 +102,13 @@ const { title = 'FIBC Bulk Bags Manufacturer | YourBrand', description = 'Leadin
       <p>© 2024 YourBrand FIBC. All rights reserved.</p>
     </footer>
 
+    <!-- 手机端菜单控制脚本 -->
+    <script>
+      const btn = document.getElementById('menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn?.addEventListener('click', () => {
+        menu?.classList.toggle('hidden');
+      });
+    </script>
   </body>
 </html>
