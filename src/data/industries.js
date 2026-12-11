@@ -8,42 +8,42 @@ export const industries = [
     slug: 'agriculture',
     name: 'Agriculture',
     description: 'Breathable and heavy-duty bulk bags for grains, seeds, fertilizers, and agricultural produce.',
-    image: img('Agriculture Industry'),
-    detailText: 'FIBC bulk bags are essential in modern agriculture for storing and transporting grains, seeds, animal feed, and fertilizers. We provide UV-stabilized and ventilated mesh bags to keep your agricultural products fresh and safe during outdoor storage.'
+    image: img(),
+    detailText: 'FIBC bulk bags are essential in modern agriculture for storing and transporting grains, seeds, animal feed, and fertilizers. We provide UV-stabilized and ventilated mesh bags to keep your agricultural products fresh and safe during outdoor storage. Our food-grade and heavy-duty options ensure zero contamination and maximum protection against moisture.'
   },
   {
-    slug: 'chemicals',
-    name: 'Chemicals',
-    description: 'Anti-static, conductive, and moisture-barrier bags for safe chemical powder handling.',
-    image: img('Chemicals Industry'),
-    detailText: 'Handling chemical powders requires strict safety and quality standards. Our Type C conductive and Type D anti-static FIBCs prevent static buildup, while our aluminum foil-lined bags provide an absolute moisture barrier for sensitive chemical compounds.'
+    slug: 'chemical-plastic',
+    name: 'Chemical and Plastic',
+    description: 'Anti-static, conductive, and moisture-barrier bags for safe chemical and plastic handling.',
+    image: img(),
+    detailText: 'Handling chemical powders and plastic pellets requires strict safety and quality standards. Our Type C conductive and Type D anti-static FIBCs prevent static buildup, while our aluminum foil-lined bags provide an absolute moisture barrier for sensitive compounds. Engineered for safety, our bags meet rigorous industrial regulations.'
   },
   {
     slug: 'construction',
     name: 'Construction',
     description: 'Heavy-duty sling bags and washout bags for sand, cement, aggregates, and site waste.',
-    image: img('Construction Industry'),
-    detailText: 'Construction sites demand rugged packaging. Our heavy-duty sling bags and standard FIBCs are designed to withstand high Safe Working Loads (SWL) for transporting sand, gravel, and cement. We also offer specialized concrete washout bags for environmental compliance.'
+    image: img(),
+    detailText: 'Construction sites demand rugged packaging. Our heavy-duty sling bags and standard FIBCs are designed to withstand high Safe Working Loads (SWL) for transporting sand, gravel, and cement. We also offer specialized concrete washout bags to help you maintain environmental compliance on site.'
   },
   {
-    slug: 'food-beverage',
-    name: 'Food & Beverage',
-    description: 'Food-grade certified bags for sugar, flour, starch, coffee beans, and food ingredients.',
-    image: img('Food & Beverage Industry'),
-    detailText: 'We manufacture food-grade FIBCs that comply with FDA and EU food contact regulations. Ideal for sugar, flour, malt, and coffee beans, our bags feature dust-proof seams and optional inner liners to maintain strict hygiene standards.'
+    slug: 'forage',
+    name: 'Forage',
+    description: 'Ventilated and durable bags designed for silage, hay, and animal feed storage.',
+    image: img(),
+    detailText: 'For the forage and livestock industry, proper ventilation and moisture control are critical. Our breathable mesh FIBCs are ideal for storing and transporting hay, silage, and other animal feeds. The durable construction prevents tearing while allowing optimal airflow to keep forage fresh and mold-free.'
   },
   {
-    slug: 'mining',
-    name: 'Mining & Minerals',
+    slug: 'mining-minerals',
+    name: 'Mining and Minerals',
     description: 'Abrasion-resistant jumbo bags for ores, minerals, and heavy mining aggregates.',
-    image: img('Mining Industry'),
-    detailText: 'For the mining industry, we provide high-strength jumbo bags with reinforced corners and heavy denier fabric. These bags are engineered to handle abrasive minerals, ores, and mining waste under the toughest conditions.'
+    image: img(),
+    detailText: 'For the mining industry, we provide high-strength jumbo bags with reinforced corners and heavy denier fabric. These bags are engineered to handle abrasive minerals, ores, and mining waste under the toughest conditions, ensuring safe transport from the mine to the processing plant.'
   },
   {
-    slug: 'pharmaceuticals',
-    name: 'Pharmaceuticals',
-    description: 'High-barrier, clean-room compatible bags for active ingredients and medical powders.',
-    image: img('Pharmaceuticals Industry'),
-    detailText: 'Pharmaceutical ingredients require the highest level of protection. Our high-barrier foil-lined bulk bags and UN-certified packaging ensure that Active Pharmaceutical Ingredients (APIs) remain uncontaminated and protected from moisture and oxygen.'
+    slug: 'recycling',
+    name: 'Recycling',
+    description: 'Durable collection bags for plastic waste, scrap metal, and recyclable materials.',
+    image: img(),
+    detailText: 'The recycling industry relies on durable and reusable packaging to collect and transport waste materials. Our heavy-duty FIBCs are perfect for gathering plastic waste, scrap metal, and paper. With high UV resistance for outdoor collection points and strong lifting loops for heavy loads, our bags help streamline your recycling operations.'
   }
 ];
