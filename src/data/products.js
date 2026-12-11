@@ -1,76 +1,45 @@
-// 这是一个自动生成占位图的函数，以后换成真实图片只要把整个链接换掉即可
-const img = (text) => `https://placehold.co/800x800/e2e8f0/475569?text=${encodeURIComponent(text)}`;
-
 export const categories = [
   {
     slug: 'baffle-big-bags',
     name: 'Baffle Big Bags',
-    description: 'FIBCs with internal baffles that keep a square shape during filling and transport, maximizing container utilization.',
-    products: [
-      {
-        slug: '4-panel-baffle',
-        title: '4-Panel Baffle Big Bag',
-        shortDescription: 'Four-panel construction for superior shape retention.',
-        image: img('4-Panel Baffle Bag'),
-        description: 'The 4-panel baffle design prevents bulging, keeps the bag square, and improves stacking efficiency in containers and warehouses. Ideal for free-flowing powders and granules.',
-        specs: [
-          { label: 'Construction', value: '4-panel with baffles' },
-          { label: 'Safe Working Load', value: 'Up to 2,000 kg' },
-          { label: 'Safety Factor', value: '5:1 / 6:1' }
-        ],
-        features: ['Shape retention during filling', 'Improved container utilization', 'Optional liners and spouts']
-      },
-      {
-        slug: 'circular-baffle',
-        title: 'Circular Baffle Big Bag',
-        shortDescription: 'Round baffle bag for stable handling of fine powders.',
-        image: img('Circular Baffle Bag'),
-        description: 'A circular baffle FIBC engineered for excellent stability and clean discharge of fine and cohesive powders.',
-        specs: [
-          { label: 'Shape', value: 'Circular with baffles' },
-          { label: 'Safe Working Load', value: 'Up to 1,500 kg' }
-        ],
-        features: ['Bulge-free handling', 'Smooth discharge', 'Custom spout configurations']
-      }
-    ]
+    description: 'FIBCs with internal baffles that keep a square shape during filling and transport.',
+    image: 'https://placehold.co/800x600/e2e8f0/475569?text=Baffle+Big+Bags',
+    // 这就是你未来随意编辑的空白详情页内容（支持直接写 HTML）
+    content: `
+      <h2 class="text-3xl font-display font-bold uppercase mb-6">About Baffle Big Bags</h2>
+      <p class="mb-4 text-lg">Baffle big bags are designed with internal fabric panels to maintain a square shape during filling and transport. This prevents bulging and maximizes container space.</p>
+      <p class="mb-6">They are ideal for free-flowing powders and granules. We offer 4-panel and circular baffle designs to suit different handling requirements.</p>
+      <img src="https://placehold.co/1000x500/e2e8f0/475569?text=Baffle+Bag+Detail" class="w-full my-8 border border-slate-200" />
+      <h3 class="text-2xl font-display font-bold uppercase mb-4">Key Features</h3>
+      <ul class="list-disc pl-6 mb-6 space-y-2">
+        <li>Shape retention during filling</li>
+        <li>Improved container utilization</li>
+        <li>Optional liners and filling spouts</li>
+      </ul>
+    `
   },
   {
     slug: 'type-c-conductive-big-bags',
     name: 'Type C Conductive Big Bags',
-    description: 'Conductive FIBCs with interwoven conductive threads that must be grounded during filling and discharge.',
-    products: [
-      {
-        slug: 'type-c-fibc',
-        title: 'Type C Conductive FIBC',
-        shortDescription: 'Grounded conductive FIBC for safe handling of flammable powders.',
-        image: img('Type C Conductive'),
-        description: 'Type C conductive big bags feature interwoven conductive threads connected to grounding points. They safely dissipate static when properly grounded.',
-        specs: [
-          { label: 'Type', value: 'Type C (conductive)' },
-          { label: 'Grounding', value: 'Required during use' },
-          { label: 'Safe Working Load', value: 'Up to 2,000 kg' }
-        ],
-        features: ['Interwoven conductive threads', 'Clear grounding points', 'Suitable for solvents']
-      }
-    ]
+    description: 'Conductive FIBCs with interwoven conductive threads.',
+    image: 'https://placehold.co/800x600/e2e8f0/475569?text=Type+C+Conductive',
+    content: `
+      <h2 class="text-3xl font-display font-bold uppercase mb-6">Type C Conductive FIBCs</h2>
+      <p class="mb-4 text-lg">Type C bags safely dissipate static when properly grounded during use. They feature interwoven conductive threads connected to grounding points.</p>
+      <p class="mb-6">These bags are essential for handling flammable powders and solvents in hazardous environments.</p>
+      <img src="https://placehold.co/1000x500/e2e8f0/475569?text=Type+C+Detail" class="w-full my-8 border border-slate-200" />
+    `
   },
   {
     slug: 'sling-bags',
     name: 'Sling Bags',
-    description: 'Sling-style FIBCs with reinforced lifting straps for heavy and awkward loads.',
-    products: [
-      {
-        slug: 'heavy-duty-sling',
-        title: 'Heavy-Duty Sling Bag',
-        shortDescription: 'Reinforced sling bag for demanding lifting operations.',
-        image: img('Heavy Duty Sling Bag'),
-        description: 'Built with high-strength sling straps and reinforced stitching, this bag is designed for heavy and awkward loads in construction.',
-        specs: [
-          { label: 'Style', value: 'Sling' },
-          { label: 'Safe Working Load', value: 'Up to 2,500 kg' }
-        ],
-        features: ['High-strength sling straps', 'Reinforced stitching', 'Heavy-load capability']
-      }
-    ]
+    description: 'Sling-style FIBCs with reinforced lifting straps for heavy loads.',
+    image: 'https://placehold.co/800x600/e2e8f0/475569?text=Sling+Bags',
+    content: `
+      <h2 class="text-3xl font-display font-bold uppercase mb-6">Heavy-Duty Sling Bags</h2>
+      <p class="mb-4 text-lg">Built with high-strength sling straps for demanding lifting operations.</p>
+      <p class="mb-6">Designed for heavy and awkward loads in construction and industrial handling.</p>
+      <img src="https://placehold.co/1000x500/e2e8f0/475569?text=Sling+Bag+Detail" class="w-full my-8 border border-slate-200" />
+    `
   }
 ];
