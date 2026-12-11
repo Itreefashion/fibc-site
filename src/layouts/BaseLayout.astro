@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { categories } from '../data/products'; // 只引入产品数据
+import { categories } from '../data/products';
 
 const { title = 'FIBC Bulk Bags Manufacturer | YourBrand', description = 'Leading manufacturer of FIBC bulk bags.' } = Astro.props;
 ---
@@ -19,12 +19,11 @@ const { title = 'FIBC Bulk Bags Manufacturer | YourBrand', description = 'Leadin
   </head>
   <body class="bg-white text-slate-800 antialiased flex flex-col min-h-screen">
 
-    <!-- 导航栏 (Header) -->
+    <!-- 导航栏 -->
     <header class="sticky top-0 z-50 bg-white border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 lg:h-20">
           
-          <!-- Logo -->
           <a href="/" class="flex items-center gap-2">
             <span class="w-8 h-8 bg-amber-400 flex items-center justify-center font-bold text-slate-900">F</span>
             <span class="font-display text-xl font-bold tracking-wide uppercase">
@@ -39,14 +38,16 @@ const { title = 'FIBC Bulk Bags Manufacturer | YourBrand', description = 'Leadin
             
             <!-- Products 下拉菜单 -->
             <div class="relative group">
-              <a href="/products/" class="hover:text-amber-500 transition-colors flex items-center gap-1">
+              <!-- 点击这里进入总览页 -->
+              <a href="/products/" class="hover:text-amber-500 transition-colors flex items-center gap-1 py-6">
                 Products <span class="text-[10px]">▼</span>
               </a>
-              <!-- 下拉框 -->
-              <div class="absolute left-0 top-full pt-4 hidden group-hover:block w-64">
-                <div class="bg-white border border-slate-200 shadow-xl py-2 max-h-[70vh] overflow-auto">
+              
+              <!-- 下拉框：直接列出所有大类 -->
+              <div class="absolute left-0 top-[100%] hidden group-hover:block w-64 pb-4">
+                <div class="bg-white border border-slate-200 shadow-xl py-2">
                   {categories.map((c) => (
-                    <a href={`/products/${c.slug}/`} class="block px-4 py-2 text-xs normal-case tracking-normal text-slate-600 hover:bg-slate-50 hover:text-amber-600">
+                    <a href={`/products/${c.slug}/`} class="block px-4 py-3 text-sm normal-case tracking-normal text-slate-700 hover:bg-slate-50 hover:text-amber-600 border-b border-slate-50 last:border-0 transition-colors">
                       {c.name}
                     </a>
                   ))}
@@ -59,7 +60,6 @@ const { title = 'FIBC Bulk Bags Manufacturer | YourBrand', description = 'Leadin
             <a href="/contact/" class="hover:text-amber-500 transition-colors">Contact</a>
           </nav>
 
-          <!-- 手机端菜单按钮 -->
           <button id="menu-btn" class="lg:hidden p-2 text-2xl" aria-label="Toggle menu">☰</button>
         </div>
       </div>
@@ -70,15 +70,14 @@ const { title = 'FIBC Bulk Bags Manufacturer | YourBrand', description = 'Leadin
           <a href="/" class="py-2 border-b border-slate-100">Home</a>
           <a href="/about/" class="py-2 border-b border-slate-100">About</a>
           
-          <!-- 手机端 Products 折叠菜单 -->
           <details class="border-b border-slate-100 group">
             <summary class="py-2 cursor-pointer flex justify-between items-center">
               Products <span class="text-xs group-open:rotate-180 transition-transform">▼</span>
             </summary>
             <div class="pl-4 pb-2 pt-1 flex flex-col gap-1">
-              <a href="/products/" class="py-1 text-xs normal-case tracking-normal text-amber-600">All Products</a>
+              <a href="/products/" class="py-2 text-xs normal-case tracking-normal text-amber-600 font-bold">View All Categories</a>
               {categories.map((c) => (
-                <a href={`/products/${c.slug}/`} class="py-1 text-xs normal-case tracking-normal text-slate-600">
+                <a href={`/products/${c.slug}/`} class="py-2 text-xs normal-case tracking-normal text-slate-600 border-t border-slate-50">
                   {c.name}
                 </a>
               ))}
@@ -92,17 +91,12 @@ const { title = 'FIBC Bulk Bags Manufacturer | YourBrand', description = 'Leadin
       </div>
     </header>
 
-    <!-- 页面内容插槽 -->
-    <main class="flex-grow">
-      <slot />
-    </main>
+    <main class="flex-grow"><slot /></main>
 
-    <!-- 页脚 (Footer) -->
     <footer class="bg-slate-900 text-slate-300 py-10 text-center text-sm mt-auto">
       <p>© 2024 YourBrand FIBC. All rights reserved.</p>
     </footer>
 
-    <!-- 手机端菜单控制脚本 -->
     <script>
       const btn = document.getElementById('menu-btn');
       const menu = document.getElementById('mobile-menu');
